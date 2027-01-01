@@ -41,6 +41,11 @@ EWRAM_DATA struct PokedexListItem *sPokedexListItem = NULL;
 
 COMMON_DATA void (*gPokedexVBlankCB)(void) = NULL;
 
+static const enum NationalDexOrder sNationalDexRoster[] =
+{
+#include "data/pokemon/pokedex_roster.h"
+};
+
 struct SearchOptionText
 {
     const u8 *description;
@@ -2077,6 +2082,26 @@ bool32 ShouldSkipPokedexListEntry(enum NationalDexOrder dexNum)
     return TRUE;
 }
 
+static bool32 IsNationalDexRosterSpecies(u16 nationalDexNum)
+{
+    s32 low = 0;
+    s32 high = ARRAY_COUNT(sNationalDexRoster) - 1;
+
+    while (low <= high)
+    {
+        s32 mid = (low + high) / 2;
+
+        if (sNationalDexRoster[mid] == nationalDexNum)
+            return TRUE;
+        if (sNationalDexRoster[mid] < nationalDexNum)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+
+    return FALSE;
+}
+
 void CreatePokedexList(u8 dexMode, u8 order)
 {
     u32 vars[3]; //I have no idea why three regular variables are stored in an array, but whatever.
@@ -2084,6 +2109,8 @@ void CreatePokedexList(u8 dexMode, u8 order)
 #define temp_isHoennDex vars[1]
 #define temp_dexNum     vars[2]
     s32 i, r5, r10;
+    bool32 useNationalDexRoster = (dexMode == DEX_MODE_NATIONAL && IsNationalPokedexEnabled());
+    bool32 showFullNationalDex = (useNationalDexRoster && order == ORDER_NUMERICAL);
 
     sPokedexView->pokemonListCount = 0;
 
@@ -2097,7 +2124,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
     case DEX_MODE_NATIONAL:
         if (IsNationalPokedexEnabled())
         {
-            temp_dexCount = NATIONAL_DEX_COUNT;
+            temp_dexCount = ARRAY_COUNT(sNationalDexRoster);
             temp_isHoennDex = FALSE;
         }
         else
@@ -2119,20 +2146,23 @@ void CreatePokedexList(u8 dexMode, u8 order)
             }
             else
             {
-                temp_dexNum = i + 1;
+                if (useNationalDexRoster)
+                    temp_dexNum = sNationalDexRoster[i];
+                else
+                    temp_dexNum = i + 1;
                 if (GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN))
                     r10 = 1;
             }
 
-            if (ShouldSkipPokedexListEntry(temp_dexNum))
+            if (!showFullNationalDex && ShouldSkipPokedexListEntry(temp_dexNum))
                 continue;
 
-            if (r10 || temp_isHoennDex)
+            if (showFullNationalDex || r10 || temp_isHoennDex)
             {
                 sPokedexView->pokedexList[r5].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[r5].seen = GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN);
                 sPokedexView->pokedexList[r5].owned = GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT);
-                if (sPokedexView->pokedexList[r5].seen)
+                if (showFullNationalDex || sPokedexView->pokedexList[r5].seen)
                     sPokedexView->pokemonListCount = r5 + 1;
                 r5++;
             }
@@ -2143,7 +2173,10 @@ void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Alphabetical[i];
 
-            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN))
+            if (temp_dexNum <= NATIONAL_DEX_COUNT
+             && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0)
+             && (!useNationalDexRoster || IsNationalDexRosterSpecies(temp_dexNum))
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2157,7 +2190,10 @@ void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Weight[i];
 
-            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            if (temp_dexNum <= NATIONAL_DEX_COUNT
+             && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0)
+             && (!useNationalDexRoster || IsNationalDexRosterSpecies(temp_dexNum))
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2171,7 +2207,10 @@ void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Weight[i];
 
-            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            if (temp_dexNum <= NATIONAL_DEX_COUNT
+             && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0)
+             && (!useNationalDexRoster || IsNationalDexRosterSpecies(temp_dexNum))
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2185,7 +2224,10 @@ void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Height[i];
 
-            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            if (temp_dexNum <= NATIONAL_DEX_COUNT
+             && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0)
+             && (!useNationalDexRoster || IsNationalDexRosterSpecies(temp_dexNum))
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2199,7 +2241,10 @@ void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Height[i];
 
-            if (temp_dexNum <= NATIONAL_DEX_COUNT && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            if (temp_dexNum <= NATIONAL_DEX_COUNT
+             && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0)
+             && (!useNationalDexRoster || IsNationalDexRosterSpecies(temp_dexNum))
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -4519,16 +4564,16 @@ u16 GetNationalPokedexCount(u8 caseID)
     u16 count = 0;
     u16 i;
 
-    for (i = 0; i < NATIONAL_DEX_COUNT; i++)
+    for (i = 0; i < ARRAY_COUNT(sNationalDexRoster); i++)
     {
         switch (caseID)
         {
         case FLAG_GET_SEEN:
-            if (GetSetPokedexFlag(i + 1, FLAG_GET_SEEN))
+            if (GetSetPokedexFlag(sNationalDexRoster[i], FLAG_GET_SEEN))
                 count++;
             break;
         case FLAG_GET_CAUGHT:
-            if (GetSetPokedexFlag(i + 1, FLAG_GET_CAUGHT))
+            if (GetSetPokedexFlag(sNationalDexRoster[i], FLAG_GET_CAUGHT))
                 count++;
             break;
         }
