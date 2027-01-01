@@ -16,6 +16,8 @@
 - [ ] Restrict wild encounter data to Pokemon from the selected roster.
 - [ ] Make every non-Legendary/Mythical Pokemon in the roster obtainable through wild encounters, evolution, NPC trades, or another suitable method.
 - [ ] Update all non-rival trainer teams, including Gym Leaders and the Elite Four, to use only Pokemon from the selected roster.
+- [ ] Research and agree on a full-game level curve, accounting for slow-evolving Pokemon (especially from Generation 5); level 80 for the Elite Four is a provisional goal.
+- [ ] Rebalance wild-area levels and all trainer levels, including Gym Leaders and the Elite Four, to match the approved curve.
 - [ ] Add a special quest or event for each included Legendary/Mythical Pokemon; these are exempt from normal obtainability.
 - [ ] Test the updated Pokedex, encounters, availability, and trainer teams in-game.
 
