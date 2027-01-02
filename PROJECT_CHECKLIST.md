@@ -2,6 +2,7 @@
 
 ## To Do
 
+- [ ] Skip the forced clock-setting step in the opening sequence and grant the Running Shoes at the start, while preserving story progression.
 - [ ] Verify in-game that Birch's National Mode explanation displays two lines before each prompt.
 - [ ] Audit how each selected non-Legendary/Mythical Pokemon can be obtained; identify any gaps.
 - [ ] Restrict wild encounters to the selected roster and distribute available Pokemon through the game in route order.
@@ -17,6 +18,7 @@
 - The roster selection intentionally includes seven additional Legendary/Mythical Pokemon from Generation 7 or earlier.
 - Working highest-level Pokemon targets for Gym Leaders 1-8: about 18, 25, 32, 39, 46, 54, 63, and 71; Elite Four: about 76-82; Champion Wallace: about 85. These are planning targets and may be adjusted after playtesting.
 - Tate & Liza rematch aces target levels 71, 75, 80, and 84; Juan's target levels are 76, 79, 82, and 84. Each of their battle versions should have six distinct roster Pokemon.
+- The opening clock-setting scene currently advances the intro state through the room, clock, and TV sequence; the Running Shoes are currently granted later by Mom after Birch's rescue. The `FLAG_SET_WALL_CLOCK` check appears confined to the clock scene and has no other direct script references.
 
 ## Completed
 
