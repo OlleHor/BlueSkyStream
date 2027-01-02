@@ -748,9 +748,9 @@ LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex:
 	.string "{PLAYER} received the POKéDEX!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ExplainNationalPokedex:
-	.string "PROF. BIRCH: This POKéDEX is\l"
+	.string "PROF. BIRCH: This POKéDEX is\n"
 	.string "already set to NATIONAL Mode!\p"
-	.string "You can check POKéMON from all over\l"
+	.string "You can check POKéMON from all over\n"
 	.string "the world!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
