@@ -2,20 +2,21 @@
 
 ## To Do
 
-- [ ] Limit the in-game National Pokedex to the 550 selected Pokemon, ordered by National Pokedex number.
-- [ ] Restrict wild encounter data to Pokemon from the selected roster.
-- [ ] Make every non-Legendary/Mythical Pokemon in the roster obtainable through wild encounters, evolution, NPC trades, or another suitable method.
-- [ ] Update all non-rival trainer teams, including Gym Leaders and the Elite Four, to use only Pokemon from the selected roster.
-- [ ] Research and agree on a full-game level curve, accounting for slow-evolving Pokemon (especially from Generation 5); level 80 for the Elite Four is a provisional goal.
-- [ ] Rebalance wild-area levels and all trainer levels, including Gym Leaders and the Elite Four, to match the approved curve.
+- [ ] Verify in-game that Birch's National Mode explanation displays two lines before each prompt.
+- [ ] Audit how each selected non-Legendary/Mythical Pokemon can be obtained; identify any gaps.
+- [ ] Restrict wild encounters to the selected roster and distribute available Pokemon through the game in route order.
+- [ ] Update non-rival trainer teams, including Gym Leaders, the Elite Four, and Champion Wallace, to use only Pokemon from the selected roster.
+- [ ] Rebalance wild encounter and trainer levels to fit the agreed curve, including progress between major battles.
 - [ ] Add a special quest or event for each included Legendary/Mythical Pokemon; these are exempt from normal obtainability.
-- [ ] Test the updated Pokedex, encounters, availability, and trainer teams in-game.
+- [ ] Test changes in stages with save checkpoints, then do a full progression check for Pokedex entries, availability, levels, trainer teams, and quests.
 
 ## Project Notes
 
 - The current game-code changes target Emerald. FireRed and LeafGreen starter choices are unchanged.
 - The 550-Pokemon roster is the source of truth for future Pokedex, encounter, and trainer-team changes.
 - The roster selection intentionally includes seven additional Legendary/Mythical Pokemon from Generation 7 or earlier.
+- Working highest-level Pokemon targets for Gym Leaders 1-8: about 18, 25, 32, 39, 46, 54, 63, and 71; Elite Four: about 76-82; Champion Wallace: about 85. These are planning targets and may be adjusted after playtesting.
+- Tate & Liza rematch aces target levels 71, 75, 80, and 84; Juan's target levels are 76, 79, 82, and 84. Each of their battle versions should have six distinct roster Pokemon.
 
 ## Completed
 
@@ -24,5 +25,8 @@
 - [x] Change the Emerald starters to Sandile, Rolycoly, and Frigibax; leave FireRed/LeafGreen starters unchanged.
 - [x] Confirm all three starter evolutionary lines are in the 550-Pokemon roster.
 - [x] Update Brendan/May's starter-counter teams throughout the story, using each rival Pokemon's level and the repository's evolution levels.
+- [x] Set the National Pokedex to unlock when Birch gives the Pokedex and list the 550 selected Pokemon in National Dex order, hiding unseen details.
+- [x] Agree on working level-curve milestones, with the Elite Four reaching roughly level 80 and higher-level postgame Champion target.
 - [x] Build the Emerald ROM successfully with `make -j4`.
 - [x] Confirm in-game that the new starters appear and the Route 103 rival team uses the expected counter-pick.
+- [x] Confirm in-game that the National Pokedex records seen starters and early-route Pokemon.
