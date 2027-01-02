@@ -3,6 +3,7 @@
 ## To Do
 
 - [ ] Skip the forced clock-setting step in the opening sequence and grant the Running Shoes at the start, while preserving story progression.
+- [ ] Add an option to skip Wally's Pokemon-catching tutorial.
 - [ ] Verify in-game that Birch's National Mode explanation displays two lines before each prompt.
 - [ ] Audit how each selected non-Legendary/Mythical Pokemon can be obtained; identify any gaps.
 - [ ] Restrict wild encounters to the selected roster and distribute available Pokemon through the game in route order.
